@@ -56,6 +56,8 @@ def timed(props):
     for s in segs:
         end += (s["endSec"] - s["startSec"]) / s["rate"]
         stop = _r(end)  # each clip starts exactly where the previous one stopped
+        if stop <= _r(start):  # a duration of 0 would play the rest of the take
+            continue
         videos.append({"start": _r(start), "duration": _r(stop - start), "mediaStart": float(s["startSec"]),
                        "rate": float(s["rate"])})
         start = stop
@@ -88,14 +90,15 @@ def timed(props):
 
 
 def beats(t):
-    """`(output second as snapshot names it, name)` for one still per callout and zoom, one per second."""
+    """`(output second as snapshot names it, name)` for one still per callout and zoom, each at its own instant."""
     out = [(c["start"] + min(0.8, (c["end"] - c["start"]) / 2), f"callout{i + 1}") for i, c in enumerate(t["callouts"])]
     out += [((z["start"] + z["end"]) / 2, f"zoom{i + 1}") for i, z in enumerate(t["zooms"])]
     seen, unique = set(), []
     for sec, name in sorted(out):
-        if _sec(sec) not in seen:
-            seen.add(_sec(sec))
-            unique.append((_sec(sec), name))
+        while _sec(sec) in seen:  # two beats on one instant: take the second a frame later
+            sec += 1 / 30
+        seen.add(_sec(sec))
+        unique.append((_sec(sec), name))
     return unique
 
 

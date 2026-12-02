@@ -67,10 +67,15 @@ class Edges(unittest.TestCase):
         props = dict(PROPS, zooms=[], callouts=[{"startSec": 6.2, "endSec": 15.0, "text": "a", "y": 88}])
         self.assertEqual(beats(timed(props)), [("3", "callout1")])  # 6.2 -> 2.2 out, + 0.8 = 3, printed as at-3s
 
-    def test_beats_at_the_same_second_are_kept_once(self):
+    def test_beats_at_the_same_second_both_get_a_still(self):
         props = dict(PROPS, zooms=[{"startSec": 5.0, "endSec": 6.6, "cx": 0.2, "cy": 0.3, "scale": 1.6}])
-        secs = [s for s, _ in beats(timed(props))]
-        self.assertEqual(len(secs), len(set(secs)))
+        got = beats(timed(props))
+        self.assertEqual(sorted(n for _, n in got), ["callout1", "zoom1"])
+        self.assertEqual(len({s for s, _ in got}), 2)
+
+    def test_a_near_zero_segment_is_skipped(self):
+        props = dict(PROPS, segments=[{"startSec": 4.0, "endSec": 4.0004, "rate": 1}] + PROPS["segments"])
+        self.assertEqual(len(timed(props)["videos"]), 3)
 
 
 class CheckErrors(unittest.TestCase):
