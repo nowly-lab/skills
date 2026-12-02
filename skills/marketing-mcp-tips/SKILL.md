@@ -97,7 +97,7 @@ Since 0.2.0 (nowly-lab/mcp, 2026-11-18). What was made while working on a produc
 
 ## Meetings
 
-`meeting-hub` has the marketing board row: `register_project` on the meeting worktree's `docs/marketing`, `open_page` in Orca's browser; selling talk goes to `apply_changes`, ad numbers to `record_result` (source meeting), decisions to `decide_campaign` only when said. Product behavior stays on the event-storming board; causes of a bad CPA go to metric-tree (a campaign's `metricTree` names the tree; numbers are not copied).
+`meeting-hub` has the marketing board row: `register_project` on the meeting worktree's `docs/marketing`, `open_page` opened in Google Chrome (`open -a "Google Chrome" <url>`); selling talk goes to `apply_changes`, ad numbers to `record_result` (source meeting), decisions to `decide_campaign` only when said. Product behavior stays on the event-storming board; causes of a bad CPA go to metric-tree (a campaign's `metricTree` names the tree; numbers are not copied).
 
 ## Release
 
