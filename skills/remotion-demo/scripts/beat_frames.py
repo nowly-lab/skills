@@ -22,7 +22,7 @@ def output_frame(props, sec):
         if sec < s["startSec"]:
             return frame
         if sec < s["endSec"]:
-            return frame + min(n - 1, int((sec - s["startSec"]) / s["rate"] * fps))
+            return frame + min(n - 1, int((sec - s["startSec"]) / s["rate"] * fps + 1e-6))
         frame += n
     return max(0, frame - 1)
 

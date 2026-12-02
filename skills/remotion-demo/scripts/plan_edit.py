@@ -29,31 +29,43 @@ ZOOM_MIN = 1.5
 GROUP_GAP = 3.0        # clicks closer than this in time ...
 GROUP_DIST = 0.25      # ... and in space share one zoom
 ZOOM_SCALE = 1.6
-WAIT_MIN = 4.0         # a pause longer than this between actions is sped up
+WAIT_MIN = 5.0         # a pause longer than this between actions is sped up
 WAIT_RATE = 4.0
-WAIT_KEEP = 1.0        # seconds left at normal speed on each side of a sped-up pause
+ZOOM_RAMP = 0.5        # the composition's zoom-out time (template/src/timeline.ts)
+WAIT_KEEP = ZOOM_HOLD + ZOOM_RAMP  # normal speed on each side of a sped-up pause: a zoom ends before it
 MIN_CALLOUT = 1.5
 CALLOUT_BOTTOM, CALLOUT_TOP = 88, 12
+PAD = 0.04             # padding around the picture, a fraction of its short side
 
 
-def callouts_from(commands, started, duration):
-    """Callouts from labelled commands; they move to the top once text input began (the keyboard is up)."""
-    out, keyboard_from = [], None
-    for c in commands:
-        body = next((v for v in c.get("command", {}).values() if v), {})
-        at = c.get("metadata", {}).get("timestamp")
-        if at is None or not isinstance(body, dict):
-            continue
-        sec = round((at - started) / 1000, 2)
-        if keyboard_from is None and c["command"].get("inputTextCommand"):
-            keyboard_from = sec
-        if body.get("label"):
-            out.append({"startSec": sec, "text": body["label"]})
+def callouts_from(take, started, duration):
+    """Callouts in video seconds. demo_take.py writes them as `callouts` (with `edit.callouts` carrying the
+    keyboard rule's y); a take that still has Maestro's `commands` gets them from each `label:`."""
+    out = []
+    if "callouts" in take:
+        ys = [c.get("y") for c in take.get("edit", {}).get("callouts", [])]
+        for i, c in enumerate(take["callouts"]):
+            y = ys[i] if i < len(ys) and ys[i] is not None else CALLOUT_BOTTOM
+            out.append({"startSec": round((c["at"] - started) / 1000, 2), "text": c["text"], "y": y})
+    else:
+        keyboard_from = None
+        for c in take.get("commands", []):
+            command = c.get("command") or {}
+            body = next((v for v in command.values() if v), {})
+            at = c.get("metadata", {}).get("timestamp")
+            if at is None or not isinstance(body, dict):
+                continue
+            sec = round((at - started) / 1000, 2)
+            if keyboard_from is None and command.get("inputTextCommand") and take.get("platform") != "web":
+                keyboard_from = sec  # the iOS keyboard is up: callouts move to the top
+            if body.get("label"):
+                up = keyboard_from is not None and sec >= keyboard_from
+                out.append({"startSec": sec, "text": body["label"], "y": CALLOUT_TOP if up else CALLOUT_BOTTOM})
     out = [c for c in out if 0 <= c["startSec"] < duration]
-    for i, c in enumerate(out):
-        nxt = out[i + 1]["startSec"] if i + 1 < len(out) else duration - 0.1
-        c["endSec"] = round(min(duration, max(c["startSec"] + MIN_CALLOUT, nxt)), 2)
-        c["y"] = CALLOUT_TOP if keyboard_from is not None and c["startSec"] >= keyboard_from else CALLOUT_BOTTOM
+    for i, c in enumerate(out):  # each runs until the next one starts, never past it
+        nxt = out[i + 1]["startSec"] if i + 1 < len(out) else None
+        end = nxt if nxt is not None else max(c["startSec"] + MIN_CALLOUT, duration - 0.1)
+        c["endSec"] = round(min(duration, end), 2)
     return out
 
 
@@ -117,7 +129,7 @@ def plan_segments(actions, duration):
 
 
 def output_size(src_w, src_h, crop, size):
-    """Even output dimensions with the cropped picture's aspect and `size` as the long side."""
+    """Even picture dimensions with the cropped picture's aspect and `size` as the long side."""
     w = src_w * (crop["width"] if crop else 1)
     h = src_h * (crop["height"] if crop else 1)
     k = size / max(w, h)
@@ -130,7 +142,7 @@ def plan(take, video, src_w, src_h, duration, started=None, pointer=None, crop=N
     if started is None:
         raise ValueError("no recording start: pass --started (epoch ms) for a take without recordingStartedAt")
     clicks = [c for c in clicks_from(take, started, pointer) if 0 <= c["atSec"] <= duration]
-    callouts = callouts_from(take.get("commands", []), started, duration)
+    callouts = callouts_from(take, started, duration)
     segments = plan_segments([c["atSec"] for c in clicks] + [c["startSec"] for c in callouts], duration)
     last_end = segments[-1]["endSec"]
     for c in callouts:  # the last callout runs to the end of the kept video, never past it
@@ -138,12 +150,13 @@ def plan(take, video, src_w, src_h, duration, started=None, pointer=None, crop=N
     callouts = [c for c in callouts if c["endSec"] - c["startSec"] > 0.3]
     framed = to_crop(clicks, crop)
     width, height = output_size(src_w, src_h, crop, size)
+    pad = int(round(min(width, height) * PAD / 2)) * 2
     return {
         "video": os.path.basename(video), "fps": 30, "durationSec": round(duration, 2),
         "crop": crop or {"x": 0, "y": 0, "width": 1, "height": 1},
         "segments": segments, "zooms": plan_zooms(framed, segments[0]["startSec"]),
         "clicks": framed, "callouts": callouts, "captions": captions or [],
-        "output": {"width": width, "height": height},
+        "output": {"width": width + 2 * pad, "height": height + 2 * pad, "pad": pad},
     }
 
 

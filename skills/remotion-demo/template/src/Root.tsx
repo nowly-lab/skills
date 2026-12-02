@@ -12,7 +12,7 @@ const placeholder: DemoProps = {
   clicks: [],
   callouts: [],
   captions: [],
-  output: { width: 1280, height: 720 },
+  output: { width: 1280, height: 720, pad: 0 },
 }
 
 export const RemotionRoot = () => (

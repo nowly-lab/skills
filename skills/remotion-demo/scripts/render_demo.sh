@@ -7,6 +7,7 @@
 # ($REMOTION_DEMO_HOME, default ~/.cache/remotion-demo) and installed there once. The take is
 # re-encoded to a constant 30 fps into its public/ folder. --stills writes one PNG per callout and
 # zoom, at the frames beat_frames.py names, for checking the result before attaching it.
+# One render at a time per $REMOTION_DEMO_HOME: renders share its project folder.
 set -euo pipefail
 
 usage() { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
@@ -24,11 +25,13 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+[ -z "$STILLS" ] || STILLS=$(mkdir -p "$STILLS" && cd "$STILLS" && pwd)
 HERE=$(cd "$(dirname "$0")" && pwd)
 HOME_DIR=${REMOTION_DEMO_HOME:-$HOME/.cache/remotion-demo}
 WORK=$HOME_DIR/project
 mkdir -p "$WORK/public"
-rsync -a --delete --exclude node_modules --exclude public "$HERE/../template/" "$WORK/"
+rsync -a --delete --exclude node_modules --exclude public --exclude package-lock.json "$HERE/../template/" "$WORK/"
+rm -f "$WORK/public/"*.mp4
 if ! cmp -s "$WORK/package.json" "$WORK/node_modules/.installed-package.json" 2>/dev/null; then
   (cd "$WORK" && npm install --no-audit --no-fund --loglevel=error)
   cp "$WORK/package.json" "$WORK/node_modules/.installed-package.json"
@@ -45,7 +48,7 @@ echo "rendered $OUT in $(( $(date +%s) - start )) s, $(du -h "$OUT" | cut -f1)"
 if [ -n "$STILLS" ]; then
   mkdir -p "$STILLS"
   python3 "$HERE/beat_frames.py" "$PROPS" | while read -r frame name; do
-    npx remotion still src/index.ts Demo "$STILLS/$name.png" --props="$PROPS" --frame="$frame" --log=error
+    npx remotion still src/index.ts Demo "$STILLS/$name.png" --props="$PROPS" --frame="$frame" --log=error </dev/null
     echo "$STILLS/$name.png (frame $frame)"
   done
 fi

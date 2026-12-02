@@ -13,7 +13,7 @@ In commands, `<skill>` is this skill's folder and `<out>` is the take's folder. 
 
 ## 1. Set up
 
-Once per machine: Node.js 18 or later, `ffmpeg`/`ffprobe` and Python 3. `scripts/render_demo.sh` copies `template/` to `$REMOTION_DEMO_HOME` (default `~/.cache/remotion-demo`) and runs `npm install` there the first time (about 250 packages, a few seconds); Remotion downloads its own headless Chrome on the first render.
+Once per machine: Node.js 18 or later (22.6 or later to run the template's tests), `ffmpeg`/`ffprobe`, `rsync` and Python 3. `scripts/render_demo.sh` copies `template/` to `$REMOTION_DEMO_HOME` (default `~/.cache/remotion-demo`) and runs `npm install` there the first time (about 250 packages, a few seconds); Remotion downloads its own headless Chrome on the first render.
 
 **License.** Remotion is free for individuals and for companies of up to 3 people; a larger company needs a Remotion company license. Check before adopting it for a team.
 
@@ -27,17 +27,17 @@ python3 <skill>/scripts/plan_edit.py <out>/take.json <out>/take.mp4 <out>/props.
 - **Web take**: the take is a browser window, so pass what `demo_take.py pointer` prints for it: `--pointer <file with its events>` (`{"events": [...]}` or the bare list), `--crop <x,y,width,height>` from its `cropRegion`, and `--started <recordingStartedAt in epoch ms>`.
 - **A video with no `take.json`**: write one with `"recordingStartedAt": 0`, the clicks as `taps` (`{"at": <ms>, "x": <fraction>, "y": <fraction>}`) and the callouts as `commands` (`{"command": {"tapOnElement": {"label": "<text>"}}, "metadata": {"timestamp": <ms>}}`).
 - `--captions <file>`: a narrated take's captions, `[{"startSec", "endSec", "text"}]` in video seconds.
-- `--size 720`: the long side of the output (720 keeps a 30 s pull request video around 1 MB; 1080 for a launch clip).
+- `--size 720`: the long side of the picture; the output adds a 4% frame around it (720 keeps a 30 s pull request video around 1 MB; 1080 for a launch clip).
 
 It prints the output length and the counts. What it decides, from the take's own log:
 
 | Effect | Rule |
 |---|---|
 | Trim | Cut up to 1 s before the first click or callout, and 2 s after the last one. |
-| Speed | A pause over 4 s between actions plays at 4×, keeping 1 s at normal speed on each side. |
+| Speed | A pause over 5 s between actions plays at 4×, keeping 2 s at normal speed on each side, so a zoom eases out before the speed-up. |
 | Zoom | Clicks within 3 s and a quarter of the frame of each other share one zoom (1.6×), from 1 s before the first to 1.5 s after the last. The first 0.5 s stays wide; consecutive zooms pan from one to the next. |
 | Cursor | A cursor moves to each click over 0.6 s and ripples on it. |
-| Callouts | One per Maestro `label:`, shown until the next one; near the bottom, or near the top once text input began (the keyboard is up). |
+| Callouts | One per Maestro `label:`, shown until the next one starts (never two at once); near the bottom, or near the top once text input began on iOS (the keyboard is up). |
 
 Every time in `props.json` is in the take's own seconds, so edit it by hand when a rule is wrong: move or remove a zoom (`cx`, `cy` are fractions of the cropped picture, `scale` its magnification), retime a callout, or add a blur over anything private: `"blurs": [{"startSec", "endSec", "x", "y", "width", "height"}]`, fractions of the cropped picture, so it stays on what it hides while a zoom moves the picture.
 
@@ -47,7 +47,7 @@ Every time in `props.json` is in the take's own seconds, so edit it by hand when
 bash <skill>/scripts/render_demo.sh <out>/props.json <out>/take.mp4 <video>.mp4 --stills <out>/stills
 ```
 
-It re-encodes the take to a constant 30 fps, renders H.264 (`--crf 23`; raise it for a smaller file) and writes one PNG per callout and zoom (`scripts/beat_frames.py` names their frames). Open every still:
+Run one render at a time per `$REMOTION_DEMO_HOME`. It re-encodes the take to a constant 30 fps, renders H.264 (`--crf 23`; raise it for a smaller file) and writes one PNG per callout and zoom (`scripts/beat_frames.py` names their frames). Open every still:
 
 - Is each callout readable and clear of the action?
 - Is each zoom on the thing that changes, and the cursor on the control it clicks?

@@ -18,7 +18,7 @@ export type DemoProps = {
   callouts: Callout[]
   captions: Caption[]
   blurs?: Blur[] // fractions of the cropped picture; follow the zoom
-  output: { width: number; height: number }
+  output: { width: number; height: number; pad?: number } // pad: pixels around the picture
 }
 
 export const ZOOM_RAMP = 0.5 // seconds to move into and out of a zoom

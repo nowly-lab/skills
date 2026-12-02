@@ -16,6 +16,9 @@ class OutputFrame(unittest.TestCase):
         self.assertEqual(output_frame(PROPS, 10.0), 60 + 30)   # 4 s into a 4x span = 1 s of output
         self.assertEqual(output_frame(PROPS, 15.0), 60 + 60 + 30)
 
+    def test_float_noise_does_not_land_a_frame_early(self):
+        self.assertEqual(output_frame(PROPS, 4.3), 9)
+
     def test_clamps_outside_the_kept_video(self):
         self.assertEqual(output_frame(PROPS, 1.0), 0)
         self.assertEqual(output_frame(PROPS, 99.0), 60 + 60 + 75 - 1)

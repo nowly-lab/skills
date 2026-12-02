@@ -2,13 +2,12 @@ import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame } f
 import { activeAt, cursorAt, segmentFrames, sourceSecAt, zoomAt, type DemoProps } from './timeline'
 
 const FONT = '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif'
-const PAD = 0.04 // padding around the picture, a fraction of the output's short side
 
 export const Demo = (p: DemoProps) => {
   const frame = useCurrentFrame()
   const sec = sourceSecAt(p, frame)
   const { width: W, height: H } = p.output
-  const pad = Math.round(Math.min(W, H) * PAD)
+  const pad = p.output.pad ?? 0 // plan_edit.py sized the output as the picture plus this on each side
   const pw = W - pad * 2
   const ph = H - pad * 2
   // the whole take, sized so the crop fills the picture box
