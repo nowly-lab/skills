@@ -117,7 +117,8 @@
       ],
       "contract": [
         "init / validate / render / check --repo（いまと同じ出力と終了コード）",
-        "MCP: list_projects / register_project / get_model / find_nodes / apply_changes / validate / list_history / get_version / restore_version / open_page"
+        "MCP: list_projects / register_project / unregister_project / get_model / find_nodes / focus_nodes / apply_changes / who_to_ask / validate / list_history / get_version / restore_version / open_page",
+        "任意の data/daci.json（コンテキストごとの DACI）を検証し、あれば DACI 表（daci.html）を描く"
       ],
       "guarantees": [
         "127.0.0.1 だけで待ち受ける",
@@ -133,7 +134,8 @@
           "symbol": "event-storming-mcp",
           "role": "source"
         }
-      ]
+      ],
+      "changed": true
     },
     {
       "id": "project-side",
@@ -177,8 +179,7 @@
           "symbol": "worker-start",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     }
   ],
   "relations": [
@@ -220,8 +221,7 @@
     {
       "from": "voice",
       "to": "delivery",
-      "label": "各ワーカーが計画・実装・レビューを回す",
-      "changed": true
+      "label": "各ワーカーが計画・実装・レビューを回す"
     }
   ]
 }
