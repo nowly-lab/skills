@@ -4,7 +4,7 @@ import re
 import tempfile
 import unittest
 
-from build_project import beats, build, output_sec, timed
+from build_project import beats, build, check_errors, output_sec, timed
 
 PROPS = {
     "video": "take.mp4", "fps": 30, "durationSec": 20.0,
@@ -45,7 +45,40 @@ class Timed(unittest.TestCase):
         self.assertEqual((t["callouts"][0]["start"], t["callouts"][0]["end"]), (1.0, 6.5))
 
     def test_one_snapshot_per_callout_and_zoom(self):
-        self.assertEqual(beats(timed(PROPS)), [(1.75, "zoom1"), (1.8, "callout1")])
+        self.assertEqual(beats(timed(PROPS)), [("1.75", "zoom1"), ("1.8", "callout1")])
+
+
+class Edges(unittest.TestCase):
+    def test_items_inside_a_cut_are_dropped(self):
+        props = dict(PROPS, captions=[{"startSec": 1.0, "endSec": 2.0, "text": "cut"}],
+                     blurs=[{"startSec": 18.0, "endSec": 19.0, "x": 0, "y": 0, "width": 1, "height": 1}])
+        t = timed(props)
+        self.assertEqual((t["captions"], t["blurs"]), ([], []))
+
+    def test_clips_meet_exactly(self):
+        props = dict(PROPS, segments=[{"startSec": 0.0, "endSec": 1.0, "rate": 3.0},
+                                      {"startSec": 1.0, "endSec": 2.0, "rate": 3.0},
+                                      {"startSec": 2.0, "endSec": 3.0, "rate": 1}])
+        vs = timed(props)["videos"]
+        for a, b in zip(vs, vs[1:]):
+            self.assertEqual(round(a["start"] + a["duration"], 3), b["start"])
+
+    def test_beat_seconds_match_snapshot_file_names(self):
+        props = dict(PROPS, zooms=[], callouts=[{"startSec": 6.2, "endSec": 15.0, "text": "a", "y": 88}])
+        self.assertEqual(beats(timed(props)), [("3", "callout1")])  # 6.2 -> 2.2 out, + 0.8 = 3, printed as at-3s
+
+    def test_beats_at_the_same_second_are_kept_once(self):
+        props = dict(PROPS, zooms=[{"startSec": 5.0, "endSec": 6.6, "cx": 0.2, "cy": 0.3, "scale": 1.6}])
+        secs = [s for s, _ in beats(timed(props))]
+        self.assertEqual(len(secs), len(set(secs)))
+
+
+class CheckErrors(unittest.TestCase):
+    def test_lists_error_findings_only(self):
+        report = {"lint": {"findings": [{"severity": "error", "code": "a", "message": "bad"},
+                                        {"severity": "warning", "code": "b", "message": "meh"}]},
+                  "layout": [{"findings": [{"severity": "error", "code": "c", "message": "worse"}]}]}
+        self.assertEqual(check_errors(report), ["a: bad", "c: worse"])
 
 
 class Build(unittest.TestCase):
@@ -64,6 +97,17 @@ class Build(unittest.TestCase):
             self.assertNotIn("https://", html)  # nothing is fetched at render time
             edit = json.loads(re.search(r"const EDIT = (\{.*?\});\n", html).group(1))
             self.assertEqual(edit["zooms"][0]["start"], 1.0)
+
+    def test_any_take_becomes_assets_take_mp4(self):
+        with tempfile.TemporaryDirectory() as d:
+            build(dict(PROPS, video="clip.webm"), d)
+            self.assertIn('src="assets/take.mp4"', open(os.path.join(d, "index.html"), encoding="utf-8").read())
+
+    def test_numbers_from_props_are_cast(self):
+        props = dict(PROPS, callouts=[{"startSec": 5.0, "endSec": 6.0, "text": "a", "y": '50" onload="x'}])
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(ValueError):
+                build(props, d)
 
     def test_text_cannot_close_the_script(self):
         props = dict(PROPS, callouts=[{"startSec": 5.0, "endSec": 6.0, "text": "</script><b>", "y": 88}])

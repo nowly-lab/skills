@@ -15,7 +15,7 @@ usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 abs() { (mkdir -p "$(dirname "$1")" && cd "$(dirname "$1")" && printf '%s/%s\n' "$(pwd)" "$(basename "$1")"); }
 PROPS=$(abs "$1") TAKE=$(abs "$2") OUT=$(abs "$3")
 shift 3
-PROJECT="${OUT%.*}.project" STILLS="" CRF=23
+PROJECT="$(dirname "$OUT")/$(basename "${OUT%.*}").project" STILLS="" CRF=23
 while [ $# -gt 0 ]; do
   case "$1" in
     --project) PROJECT=$(abs "$2"); shift 2 ;;
@@ -30,19 +30,9 @@ hf() { (cd "$PROJECT" && npx --yes "hyperframes@$HF_VERSION" "$@" </dev/null); }
 
 python3 "$HERE/build_project.py" "$PROPS" "$TAKE" "$PROJECT"
 
-if ! hf check --json >"$PROJECT/check.json" 2>/dev/null; then
-  python3 - "$PROJECT/check.json" <<'EOF'
-import json, sys
-def walk(o):
-    if isinstance(o, dict):
-        for f in o.get("findings", []):
-            if f.get("severity") == "error":
-                print(f"check error: {f['code']}: {f.get('message', '')}", file=sys.stderr)
-        for v in o.values(): walk(v)
-    elif isinstance(o, list):
-        for v in o: walk(v)
-walk(json.load(open(sys.argv[1])))
-EOF
+if ! hf check --json >"$PROJECT/check.json" 2>"$PROJECT/check.log"; then
+  python3 "$HERE/build_project.py" --check-errors "$PROJECT/check.json" >&2 ||
+    echo "check failed; see $PROJECT/check.json and $PROJECT/check.log" >&2
   exit 1
 fi
 
@@ -50,12 +40,23 @@ start=$(date +%s)
 hf render --output "$OUT" --crf "$CRF" --quiet >/dev/null
 echo "rendered $OUT in $(( $(date +%s) - start )) s, $(du -h "$OUT" | cut -f1)"
 
-if [ -n "$STILLS" ]; then
-  mkdir -p "$STILLS"
-  python3 "$HERE/build_project.py" --beats "$PROPS" >"$PROJECT/beats.txt"
-  at=$(cut -d' ' -f1 "$PROJECT/beats.txt" | paste -sd, -)
-  hf snapshot --at "$at" --no-end --keep --output "$STILLS" >/dev/null
-  while read -r sec name; do
-    [ -f "$STILLS/at-${sec}s.png" ] && mv "$STILLS/at-${sec}s.png" "$STILLS/$name.png" && echo "$STILLS/$name.png ($sec s)"
-  done <"$PROJECT/beats.txt"
+[ -n "$STILLS" ] || exit 0
+python3 "$HERE/build_project.py" --beats "$PROPS" >"$PROJECT/beats.txt"
+if [ ! -s "$PROJECT/beats.txt" ]; then
+  echo "no callout or zoom to take a still of"
+  exit 0
 fi
+mkdir -p "$STILLS"
+rm -f "$STILLS"/callout*.png "$STILLS"/zoom*.png "$STILLS"/at-*.png
+hf snapshot --at "$(cut -d' ' -f1 "$PROJECT/beats.txt" | paste -sd, -)" --no-end --keep --output "$STILLS" >/dev/null
+missing=0
+while read -r sec name; do
+  if [ -f "$STILLS/at-${sec}s.png" ]; then
+    mv "$STILLS/at-${sec}s.png" "$STILLS/$name.png"
+    echo "$STILLS/$name.png ($sec s)"
+  else
+    echo "missing still: $name at $sec s" >&2
+    missing=1
+  fi
+done <"$PROJECT/beats.txt"
+exit "$missing"

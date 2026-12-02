@@ -3,6 +3,7 @@
 
 build_project.py <props.json> <take.mp4> <project-dir>      writes <project-dir>/index.html and assets/
 build_project.py --beats <props.json>                         prints `<output second> <name>` per callout and zoom
+build_project.py --check-errors <check.json>                  prints the errors of a `hyperframes check --json` report
 
 props.json comes from plan_edit.py; its times are the take's own seconds. Here everything becomes output
 seconds: each kept segment is one timed <video> (data-media-start, data-playback-rate), callouts, captions
@@ -19,6 +20,7 @@ import sys
 ZOOM_RAMP = 0.5     # output seconds to ease into and out of a zoom (plan_edit.py keeps pauses clear of it)
 CURSOR_MOVE = 0.6   # output seconds the cursor travels before a click
 RIPPLE = 0.5        # output seconds a click ripple lasts
+TAKE = "take.mp4"   # the take's name in the project's assets/, whatever the source file was
 # The callouts' face: the first of these installed on the rendering machine (renders run locally).
 LOCAL_FONTS = ["Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic"]
 FONT_FACE = ", ".join(f'local("{f}")' for f in LOCAL_FONTS)
@@ -40,33 +42,61 @@ def output_sec(segments, sec):
     return _r(out)
 
 
+def _sec(v):
+    """`v` as HyperFrames names a snapshot of it (Number(v.toFixed(3))): 6.0 -> "6", 1.80 -> "1.8"."""
+    return format(round(v, 3), ".3f").rstrip("0").rstrip(".")
+
+
 def timed(props):
-    """props.json with every time moved to output seconds."""
+    """props.json with every time moved to output seconds; items left with no time on screen are dropped."""
     segs = props["segments"]
-    at = lambda sec: output_sec(segs, sec)
-    videos, start = [], 0.0
+    fps = props.get("fps", 30)
+    at = lambda sec: output_sec(segs, float(sec))
+    videos, start, end = [], 0.0, 0.0
     for s in segs:
-        d = (s["endSec"] - s["startSec"]) / s["rate"]
-        videos.append({"start": _r(start), "duration": _r(d), "mediaStart": s["startSec"], "rate": s["rate"]})
-        start += d
-    span = lambda items, **keep: [dict({"start": at(i["startSec"]), "end": at(i["endSec"])},
-                                       **{k: i[k] for k in keep}) for i in items]
+        end += (s["endSec"] - s["startSec"]) / s["rate"]
+        stop = _r(end)  # each clip starts exactly where the previous one stopped
+        videos.append({"start": _r(start), "duration": _r(stop - start), "mediaStart": float(s["startSec"]),
+                       "rate": float(s["rate"])})
+        start = stop
+
+    def span(items, *nums, text=False):
+        out = []
+        for i in items:
+            item = {"start": at(i["startSec"]), "end": at(i["endSec"])}
+            if item["end"] - item["start"] < 1 / fps:  # cut away, or under one frame
+                continue
+            item.update({k: float(i[k]) for k in nums if k in i})
+            if text:
+                item["text"] = str(i["text"])
+            out.append(item)
+        return out
+
+    zooms = []
+    for z in props["zooms"]:
+        item = {"start": at(z["startSec"]), "end": at(z["endSec"]),
+                "cx": float(z["cx"]), "cy": float(z["cy"]), "scale": float(z["scale"])}
+        if item["end"] > item["start"]:
+            zooms.append(item)
     return {
-        "duration": _r(start), "videos": videos,
-        "zooms": [dict(z, start=at(z["startSec"]), end=at(z["endSec"])) for z in props["zooms"]],
-        "clicks": [{"at": at(c["atSec"]), "x": c["x"], "y": c["y"]} for c in props["clicks"]],
-        "callouts": span(props["callouts"], text=1, y=1),
-        "captions": span(props.get("captions", []), text=1),
-        "blurs": span(props.get("blurs", []), x=1, y=1, width=1, height=1),
+        "duration": _r(start), "videos": videos, "zooms": zooms,
+        "clicks": [{"at": at(c["atSec"]), "x": float(c["x"]), "y": float(c["y"])} for c in props["clicks"]],
+        "callouts": span(props["callouts"], "y", text=True),
+        "captions": span(props.get("captions", []), text=True),
+        "blurs": span(props.get("blurs", []), "x", "y", "width", "height"),
     }
 
 
 def beats(t):
-    """`(output second, name)` for a snapshot of each callout and zoom."""
-    out = [(_r(c["start"] + min(0.8, (c["end"] - c["start"]) / 2)), f"callout{i + 1}")
-           for i, c in enumerate(t["callouts"])]
-    out += [(_r((z["start"] + z["end"]) / 2), f"zoom{i + 1}") for i, z in enumerate(t["zooms"])]
-    return sorted(out)
+    """`(output second as snapshot names it, name)` for one still per callout and zoom, one per second."""
+    out = [(c["start"] + min(0.8, (c["end"] - c["start"]) / 2), f"callout{i + 1}") for i, c in enumerate(t["callouts"])]
+    out += [((z["start"] + z["end"]) / 2, f"zoom{i + 1}") for i, z in enumerate(t["zooms"])]
+    seen, unique = set(), []
+    for sec, name in sorted(out):
+        if _sec(sec) not in seen:
+            seen.add(_sec(sec))
+            unique.append((_sec(sec), name))
+    return unique
 
 
 SEEK = """
@@ -134,7 +164,7 @@ def page(props, t):
     video_style = (f"position:absolute;left:{_r(-crop['x'] * vw)}px;top:{_r(-crop['y'] * vh)}px;"
                    f"width:{_r(vw)}px;height:{_r(vh)}px;object-fit:fill")
     videos = "\n".join(
-        f'        <video id="v{i}" class="clip" src="assets/{esc(props["video"])}" muted playsinline '
+        f'        <video id="v{i}" class="clip" src="assets/{TAKE}" muted playsinline '
         f'data-start="{v["start"]}" data-duration="{v["duration"]}" data-media-start="{v["mediaStart"]}" '
         f'data-playback-rate="{v["rate"]}" data-track-index="0" style="{video_style}"></video>'
         for i, v in enumerate(t["videos"]))
@@ -160,8 +190,6 @@ def page(props, t):
           <div id="ripple" style="position:absolute;width:{_r(unit * 8)}px;height:{_r(unit * 8)}px;left:{_r(-unit * 4)}px;top:{_r(-unit * 4)}px;border-radius:50%;border:{_r(unit * 0.5)}px solid #fff;background:rgba(80,140,255,0.35);opacity:0"></div>
           <svg width="{_r(unit * 4)}" height="{_r(unit * 4)}" viewBox="0 0 24 24" style="position:absolute;left:{_r(-unit * 0.4)}px;top:{_r(-unit * 0.2)}px;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.5))"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.5 L11 13.5 L18 13.5 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
         </div>"""
-    seek = SEEK if t["clicks"] else SEEK.replace(
-        "  const c = cursorAt(t);\n  if (!c) return;", "  const c = null;\n  if (!c) return;")
     return f"""<!doctype html>
 <html lang="ja">
   <head>
@@ -194,11 +222,25 @@ def page(props, t):
     </div>
     <script>
 const EDIT = {edit_json};
-{seek}
+{SEEK}
     </script>
   </body>
 </html>
 """
+
+
+def check_errors(report):
+    """`code: message` of every error-severity finding in a `hyperframes check --json` report."""
+    out = []
+    if isinstance(report, dict):
+        out += [f"{f['code']}: {f.get('message', '')}" for f in report.get("findings", [])
+                if isinstance(f, dict) and f.get("severity") == "error"]
+        for v in report.values():
+            out += check_errors(v)
+    elif isinstance(report, list):
+        for v in report:
+            out += check_errors(v)
+    return out
 
 
 def build(props, project, take=None):
@@ -208,7 +250,7 @@ def build(props, project, take=None):
     with open(os.path.join(project, "index.html"), "w", encoding="utf-8") as f:
         f.write(page(props, t))
     if take:
-        dst = os.path.join(project, "assets", props["video"])
+        dst = os.path.join(project, "assets", TAKE)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", take, "-vf", "fps=30", "-an", "-c:v", "libx264",
                         "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", dst], check=True)
     return t
@@ -218,9 +260,18 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) == 2 and argv[0] == "--beats":
         with open(argv[1]) as f:
-            for sec, name in beats(timed(json.load(f))):
+            for sec, name in beats(timed(json.load(f))):  # sec is already formatted
                 print(sec, name)
         return 0
+    if len(argv) == 2 and argv[0] == "--check-errors":  # exits 1 when the report names no error
+        try:
+            with open(argv[1]) as f:
+                errors = check_errors(json.load(f))
+        except ValueError:
+            errors = []
+        for e in errors:
+            print("check error: " + e)
+        return 0 if errors else 1
     if len(argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2
