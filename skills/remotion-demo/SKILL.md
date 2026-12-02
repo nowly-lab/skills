@@ -37,7 +37,7 @@ It prints the output length and the counts. What it decides, from the take's own
 | Speed | A pause over 5 s between actions plays at 4×, keeping 2 s at normal speed on each side, so a zoom eases out before the speed-up. |
 | Zoom | Clicks within 3 s and a quarter of the frame of each other share one zoom (1.6×), from 1 s before the first to 1.5 s after the last. The first 0.5 s stays wide; consecutive zooms pan from one to the next. |
 | Cursor | A cursor moves to each click over 0.6 s and ripples on it. |
-| Callouts | One per Maestro `label:`, shown until the next one starts (never two at once); near the bottom, or near the top once text input began on iOS (the keyboard is up). |
+| Callouts | One per Maestro `label:`, shown until the next one starts (never two at once; one followed by the next within 0.3 s is dropped); near the bottom, or near the top once text input began on iOS (the keyboard is up). |
 
 Every time in `props.json` is in the take's own seconds, so edit it by hand when a rule is wrong: move or remove a zoom (`cx`, `cy` are fractions of the cropped picture, `scale` its magnification), retime a callout, or add a blur over anything private: `"blurs": [{"startSec", "endSec", "x", "y", "width", "height"}]`, fractions of the cropped picture, so it stays on what it hides while a zoom moves the picture.
 
