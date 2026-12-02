@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Plan the edit of one demo take as Remotion props: trim, speed-ups, zooms, clicks, callouts, captions.
+"""Plan the edit of one demo take as props for build_project.py: trim, speed-ups, zooms, clicks, callouts, captions.
 
 plan_edit.py <take.json> <take.mp4> <props.json> [--started MS] [--pointer events.json] [--crop x,y,w,h]
              [--captions captions.json] [--size 720] [--duration S]
 
-take.json comes from openscreen-demo/scripts/demo_take.py (iOS or web). Its `commands` give the callouts
-(each command with `label:`); its `taps` give the clicks of an iOS take, already fractions of the video.
+take.json comes from openscreen-demo/scripts/demo_take.py (iOS or web). Its `callouts` (or, in an older
+take, the `label:` of its Maestro `commands`) give the callouts; its `taps` give the clicks of an iOS take, already fractions of the video.
 A web take records a window around the page: pass the window-fraction events and the crop that
 `demo_take.py pointer` prints (`--pointer`, `--crop`). `--started` is the recording's start in epoch ms
 (iOS: take.json's recordingStartedAt is used when it is not given).
 
-Every time in props.json is in the source video's seconds; the Remotion composition maps its own frames
-to source time through `segments` (kept spans of the take, each with a playback rate).
+Every time in props.json is in the source video's seconds; build_project.py maps them to output seconds
+through `segments` (kept spans of the take, each with a playback rate).
 """
 import argparse
 import json
@@ -21,7 +21,7 @@ import subprocess
 import sys
 
 TRIM_MARGIN = 1.0      # keep this much still picture before the first action
-TAIL = 2.0             # keep this much after the last action or callout start
+TAIL = 2.5             # keep this much after the last action or callout start (a closing line needs 2.4 s)
 WIDE_START = 0.5       # the output opens wide for at least this long before a zoom
 ZOOM_LEAD = 1.0        # a zoom starts this long before its first click
 ZOOM_HOLD = 1.5        # and holds this long after its last click
@@ -31,7 +31,7 @@ GROUP_DIST = 0.25      # ... and in space share one zoom
 ZOOM_SCALE = 1.6
 WAIT_MIN = 5.0         # a pause longer than this between actions is sped up
 WAIT_RATE = 4.0
-ZOOM_RAMP = 0.5        # the composition's zoom-out time (template/src/timeline.ts)
+ZOOM_RAMP = 0.5        # the zoom-out time in build_project.py (ZOOM_RAMP there)
 WAIT_KEEP = ZOOM_HOLD + ZOOM_RAMP  # normal speed on each side of a sped-up pause: a zoom ends before it
 MIN_CALLOUT = 1.5
 CALLOUT_BOTTOM, CALLOUT_TOP = 88, 12

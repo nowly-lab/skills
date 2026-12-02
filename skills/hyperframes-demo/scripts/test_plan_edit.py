@@ -17,14 +17,14 @@ class PlanSegments(unittest.TestCase):
 
     def test_trims_head_and_tail(self):
         segs = plan_segments([5.0, 7.0], 20.0)
-        self.assertEqual(segs, [{"startSec": 4.0, "endSec": 9.0, "rate": 1}])
+        self.assertEqual(segs, [{"startSec": 4.0, "endSec": 9.5, "rate": 1}])
 
     def test_speeds_up_a_long_wait(self):
         segs = plan_segments([5.0, 15.0], 30.0)
         self.assertEqual(segs, [
             {"startSec": 4.0, "endSec": 7.0, "rate": 1},
             {"startSec": 7.0, "endSec": 13.0, "rate": 4.0},
-            {"startSec": 13.0, "endSec": 17.0, "rate": 1},
+            {"startSec": 13.0, "endSec": 17.5, "rate": 1},
         ])
 
 
