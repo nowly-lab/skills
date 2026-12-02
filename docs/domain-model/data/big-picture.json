@@ -1436,8 +1436,7 @@
           "symbol": "spoken request",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-route",
@@ -1450,8 +1449,7 @@
           "symbol": "transcript segments",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-routed",
@@ -1465,7 +1463,6 @@
           "role": "source"
         }
       ],
-      "changed": true,
       "phase": "prepare"
     },
     {
@@ -1479,8 +1476,7 @@
           "symbol": "worker-start",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-dispatched",
@@ -1494,7 +1490,6 @@
           "role": "source"
         }
       ],
-      "changed": true,
       "phase": "prepare"
     },
     {
@@ -1508,8 +1503,7 @@
           "symbol": "orchestration send",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-followed",
@@ -1523,7 +1517,6 @@
           "role": "source"
         }
       ],
-      "changed": true,
       "phase": "prepare"
     },
     {
@@ -1537,8 +1530,7 @@
           "symbol": "Starting a worker",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-ask",
@@ -1551,8 +1543,7 @@
           "symbol": "orchestration ask",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-ask-in",
@@ -1566,7 +1557,6 @@
           "role": "source"
         }
       ],
-      "changed": true,
       "phase": "prepare"
     },
     {
@@ -1580,8 +1570,7 @@
           "symbol": "speak",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-asked",
@@ -1595,7 +1584,6 @@
           "role": "source"
         }
       ],
-      "changed": true,
       "phase": "prepare"
     },
     {
@@ -1609,8 +1597,7 @@
           "symbol": "orchestration reply",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-answered",
@@ -1624,7 +1611,6 @@
           "role": "source"
         }
       ],
-      "changed": true,
       "phase": "prepare"
     },
     {
@@ -1638,8 +1624,7 @@
           "symbol": "worker_done",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-done",
@@ -1653,7 +1638,6 @@
           "role": "source"
         }
       ],
-      "changed": true,
       "phase": "prepare"
     },
     {
@@ -1667,8 +1651,7 @@
           "symbol": "routes.json",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-route-rule",
@@ -1682,7 +1665,6 @@
           "role": "source"
         }
       ],
-      "changed": true,
       "invariants": [
         "一つの依頼に一つのリポジトリと一つのワーカー",
         "ワーカーのいる依頼だけが続きの話を受ける"
@@ -1700,8 +1682,7 @@
           "symbol": "Always speak the destination",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-policy-inbox",
@@ -1715,8 +1696,7 @@
           "symbol": "Inbox",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-loop-hot",
@@ -1733,8 +1713,7 @@
           "symbol": "never plans, implements or reviews in this session",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "id": "vr-wake-hot",
@@ -1751,8 +1730,7 @@
           "symbol": "Orca wakes this session",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     }
   ],
   "edges": [

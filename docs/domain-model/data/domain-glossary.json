@@ -282,8 +282,7 @@
           "symbol": "routes.json",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     },
     {
       "term": "番",
@@ -300,8 +299,7 @@
           "symbol": "one message per turn",
           "role": "source"
         }
-      ],
-      "changed": true
+      ]
     }
   ]
 }

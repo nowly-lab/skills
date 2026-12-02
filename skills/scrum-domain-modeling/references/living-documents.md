@@ -39,6 +39,10 @@ One lifecycle per thing with meaningful states (a participant connection, a medi
 
 Bounded contexts: name, technology, responsibility, the state it owns, the contracts it offers, what it guarantees, the big picture domains it covers and evidence; relations between contexts with a short label (the protocol or contract). Update when ownership or a cross-context contract changes.
 
+## DACI (`daci.json`, optional)
+
+Who decides what, per bounded context: a Driver, exactly one Approver, Contributors and Informed, as names or roles, plus decision rows for topics inside a context that someone else decides (naming the stickies and terms they are about). It exists so that a person or an agent about to ask a question knows whom to ask. Kept apart from the board, like the glossary; never on stickies. Add or update it when people say who decides, when that changes, or when a new context gets an owner; leave a context out (未設定) rather than guess. It records roles, not the decisions themselves: what was decided belongs in the plan or, as rules, in the model.
+
 ## Work breakdown, decisions and verification
 
 These are not part of the model. The task breakdown, acceptance checks, decisions, rulings and verification results belong in the HTML plan and the owner record kept by `planning-nowly` and `implementation-nowly`.
