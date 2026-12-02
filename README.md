@@ -23,7 +23,7 @@ Product-specific knowledge (repository structure, release targets, secrets) does
 | Development flow | `planning-nowly` → `implementation-nowly` → `review-nowly` → PR → `demo-nowly` |
 | Domain modeling | `scrum-domain-modeling`, `dmmf-implementation` |
 | UI and design | `client-ui-design`, `ux-review`, `design-diff`, `react-component-quality`, `appstore-screenshot-marketing` |
-| Demo videos | `openscreen-demo`, `demo-nowly` |
+| Demo videos | `openscreen-demo`, `demo-nowly`, `hyperframes-demo` (edits a take without an MCP) |
 | Meetings and thinking | `meeting-hub`, `voice-router`, `why-why-talk` |
 | MCP tools ([nowly-lab/mcp](https://github.com/nowly-lab/mcp), for nowly-lab members) | `mcp-tips`, `event-storming-mcp-tips`, `knowledge-mcp-tips`, `marketing-mcp-tips`, `meeting-voice-mcp-tips`, `speak-mcp-tips`, `why-why-talk-tips` |
 | [Orca](https://github.com/stablyai/orca) | `orca-pull-all-main`, `orca-push-all-main` (these use the `orca-cli` skill that ships with Orca) |
@@ -49,5 +49,6 @@ Tests:
 ```bash
 python3 scripts/test_release_policy.py
 (cd skills/openscreen-demo/scripts && python3 -m unittest discover -p 'test_*.py')
+(cd skills/hyperframes-demo/scripts && python3 -m unittest discover -p 'test_*.py')
 (cd skills/react-component-quality && node --test scripts/*.test.mjs && node scripts/verify-skill-assets.mjs)
 ```
