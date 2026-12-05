@@ -44,6 +44,12 @@ Without the union in the root, a package's import fails with `ERR_MODULE_NOT_FOU
 
 Sharing code between packages: put it in a library package such as `packages/live-voice` (no bin, built with tsc to `dist` with `.d.ts`). Server code imports it by relative path to its built `dist` (`../../../live-voice/dist/index.js` from `src/<dir>/`, the same depth from `dist/<dir>/`); a page bundles its `web/*.ts` sources with esbuild. `npm install` (also the one `npx -p github:` runs) starts every workspace's `prepare` in parallel, alphabetically, before the root `prepare` builds them in list order, so each user runs `node ../live-voice/scripts/ensure-built.mjs` first in `build`/`prepare`/`pretest`/`typecheck` (it builds once, under a lock).
 
+## Usage skills and the CLI
+
+How to use each MCP is its own usage skill in the package (`packages/<name>/skills/<bin>/SKILL.md`, with a generated `references/tools.md`): `npx skills add nowly-lab/mcp -g -s '*' -y` installs all of them (event-storming-mcp, marketing-mcp, knowledge-mcp, metric-tree-mcp, diagram-mcp, critical-research-mcp, speak-mcp, why-why-talk, meeting-voice-mcp). The `*-tips` skills here are for developing the packages.
+
+When MCP is not available or not allowed, every MCP tool runs from the CLI with the same name and arguments: `<bin> tools`, `<bin> help <tool>`, `<bin> call <tool> [--json '<JSON>'] [--<arg> value]...` (shared code in `packages/mcp-cli`). Exit codes: `0` done, `1` the tool refused, `2` usage or arguments, `3` the server could not be reached or no answer came in time, `4` conflict (read again and redo). A page a `call` opens keeps running as its own `serve`; `<bin> stop [--port N]` ends only that one, never a page inside an agent's MCP.
+
 ## Commands
 
 ```sh

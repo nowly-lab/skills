@@ -7,7 +7,7 @@ description: Tips for meeting-voice-mcp (packages/meeting-voice-mcp in nowly-lab
 
 > **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
 
-This is a tips skill: project structure, commands and operational constraints. It does not define the work process.
+This is a tips skill: project structure, commands and operational constraints. It does not define the work process. How to use its tools (through MCP, or from the CLI with `meeting-voice-mcp call <tool>` when MCP is not available or not allowed) is the `meeting-voice-mcp` usage skill in nowly-lab/mcp (`npx skills add nowly-lab/mcp -g -s meeting-voice-mcp -y`).
 
 ## Project and structure
 

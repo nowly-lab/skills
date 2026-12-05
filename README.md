@@ -24,8 +24,9 @@ Product-specific knowledge (repository structure, release targets, secrets) does
 | Domain modeling | `scrum-domain-modeling`, `dmmf-implementation` |
 | UI and design | `client-ui-design`, `ux-review`, `design-diff`, `react-component-quality`, `appstore-screenshot-marketing` |
 | Demo videos | `openscreen-demo`, `demo-nowly`, `hyperframes-demo` (edits a take without an MCP) |
-| Meetings and thinking | `meeting-hub`, `voice-router`, `why-why-talk` |
-| MCP tools ([nowly-lab/mcp](https://github.com/nowly-lab/mcp), for nowly-lab members) | `mcp-tips`, `event-storming-mcp-tips`, `knowledge-mcp-tips`, `marketing-mcp-tips`, `meeting-voice-mcp-tips`, `speak-mcp-tips`, `why-why-talk-tips` |
+| Meetings and thinking | `meeting-hub`, `voice-router` (`why-why-talk` moved to nowly-lab/mcp, below) |
+| MCP tools ([nowly-lab/mcp](https://github.com/nowly-lab/mcp), for nowly-lab members): developing them | `mcp-tips`, `event-storming-mcp-tips`, `knowledge-mcp-tips`, `marketing-mcp-tips`, `meeting-voice-mcp-tips`, `speak-mcp-tips`, `why-why-talk-tips` |
+| MCP tools: using them, through MCP or from the CLI when MCP is not available | in nowly-lab/mcp itself: `npx skills add nowly-lab/mcp -g -s '*' -y` installs `event-storming-mcp`, `marketing-mcp`, `knowledge-mcp`, `metric-tree-mcp`, `diagram-mcp`, `critical-research-mcp`, `speak-mcp`, `why-why-talk`, `meeting-voice-mcp` |
 | [Orca](https://github.com/stablyai/orca) | `orca-pull-all-main`, `orca-push-all-main` (these use the `orca-cli` skill that ships with Orca) |
 
 The domain model of the development flow these skills define is in [`docs/domain-model/`](docs/domain-model/index.html) (data in `data/`, pages rendered by `event-storming-mcp`; see `scrum-domain-modeling`).

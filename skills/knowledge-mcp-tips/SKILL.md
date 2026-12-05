@@ -7,7 +7,7 @@ description: "Tips for knowledge-mcp (packages/knowledge-mcp in nowly-lab/mcp), 
 
 > **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
 
-This is a tips skill: structure, commands and constraints. Repository-wide structure, commands and release are in `mcp-tips`.
+This is a tips skill: structure, commands and constraints. Repository-wide structure, commands and release are in `mcp-tips`. How to use its tools (through MCP, or from the CLI with `knowledge-mcp call <tool>` when MCP is not available or not allowed) is the `knowledge-mcp` usage skill in nowly-lab/mcp (`npx skills add nowly-lab/mcp -g -s knowledge-mcp -y`).
 
 ## Project and structure
 
