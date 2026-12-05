@@ -7,7 +7,7 @@ description: "Tips for event-storming-mcp (packages/event-storming-mcp in nowly-
 
 > **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
 
-This is a tips skill: project structure, commands and operational constraints. How to model is in `scrum-domain-modeling`.
+This is a tips skill: project structure, commands and operational constraints. How to model is in `scrum-domain-modeling`. How to use its tools (through MCP, or from the CLI with `event-storming-mcp call <tool>` when MCP is not available or not allowed) is the `event-storming-mcp` usage skill in nowly-lab/mcp (`npx skills add nowly-lab/mcp -g -s event-storming-mcp -y`).
 
 ## Project and structure
 
