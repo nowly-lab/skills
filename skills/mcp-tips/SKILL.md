@@ -5,7 +5,7 @@ description: "Tips for nowly-lab/mcp, the repository that holds every nowly-lab 
 
 # nowly-lab/mcp tips
 
-> **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
+> This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp) (MIT): `npx -y -p github:nowly-lab/mcp ...` runs them straight from GitHub, with no login.
 
 This is a tips skill: structure, commands and constraints. Package details are in `event-storming-mcp-tips`, `why-why-talk-tips`, `meeting-voice-mcp-tips`, `speak-mcp-tips`, `marketing-mcp-tips` and `knowledge-mcp-tips`. diagram-mcp and metric-tree-mcp have no tips skill of their own; each has a README.
 
