@@ -31,7 +31,7 @@ Product-specific knowledge (repository structure, release targets, secrets) does
 
 The domain model of the development flow these skills define is in [`docs/domain-model/`](docs/domain-model/index.html) (data in `data/`, pages rendered by `event-storming-mcp`; see `scrum-domain-modeling`).
 
-Some skills use the MCP servers in `nowly-lab/mcp`, a private repository. They are marked "For nowly-lab members" and work only for an account with access to it. This includes `planning-nowly`, `implementation-nowly` and `demo-nowly`, which keep the domain model and demo-video records in those servers.
+Some skills use the MCP servers in [`nowly-lab/mcp`](https://github.com/nowly-lab/mcp) (MIT), which `npx -y -p github:nowly-lab/mcp ...` runs straight from GitHub with no login. This includes `planning-nowly`, `implementation-nowly` and `demo-nowly`, which keep the domain model and demo-video records in those servers.
 
 ## License
 

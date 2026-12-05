@@ -4,7 +4,7 @@ description: Use when investigating, clarifying requirements for, or planning pr
 ---
 # Implementation planning
 
-> **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
+> This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp) (MIT): `npx -y -p github:nowly-lab/mcp ...` runs them straight from GitHub, with no login.
 
 Product work runs as one chain of skills: [planning-nowly](../planning-nowly/SKILL.md) → [implementation-nowly](../implementation-nowly/SKILL.md) → [review-nowly](../review-nowly/SKILL.md), returning to implementation-nowly for the PR, then [demo-nowly](../demo-nowly/SKILL.md) records the demo video and attaches it to that PR when the PR changes a screen, before the merge and release. It applies to all product work, including investigation-only, requirements clarification, planning-only, fixes, review and delivery/release; product-specific skills supply structure, commands and constraints but do not replace or abbreviate the chain.
 
