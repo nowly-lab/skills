@@ -74,6 +74,6 @@ In the checkout: `npm install`, `npm test`, `npm run typecheck`, `npm run build`
 ## Constraints
 
 - Keep out of the repository (see `mcp-tips`): any secret, account id, customer data or product model data in code, tests or commits (tests use the fictional fixture under `test/model/fixtures`).
-- Server binds 127.0.0.1 only, checks Host, requires the page nonce for writes and refuses `/mcp` with an `Origin` header. Sharing the board is by screen share; there is no login.
+- Server binds 127.0.0.1 only and checks Host. `/mcp` refuses an `Origin` header and needs `Authorization: Bearer <token>` from `server.json` (0600, a new token on every start); the stdio relay and the CLI read it and first check the server is theirs (live pid plus an HMAC answer on `/api/health?challenge=`). The board opens only from a URL with a single-use key (`open_page`, `event-storming-mcp`, `POST /api/page-url` with the token; 30 minutes), which gives Chrome an HttpOnly cookie that the page and every `/api/*` route but health need; writes also need the page nonce. A bare `http://127.0.0.1:<port>/` answers 403. Sharing the board is by screen share; there is no login (nowly-lab/mcp#56).
 - The tool's own model has no `daci.json`, to keep real names out of the repository; each product decides whether to add one.
 - The generated pages still name the old skill script in their header comment, generator meta and the index page's footer; changing that changes every product's pages, so it waits for a planned renderer change and re-render.
