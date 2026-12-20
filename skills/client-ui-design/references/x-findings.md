@@ -1383,3 +1383,37 @@ X 約190件を確認（日本語・英語、10クエリ）。ルールの変更�
 - バイブコーディングで作ったサイトはアクセシビリティやパフォーマンスが崩れていることが多い（[@syuuen_zetsubo](https://x.com/syuuen_zetsubo/status/2133879344569421853)）→ Step 6・Step 7の裏付け
 
 - 不採用：UIスキルまとめ・ライブラリ紹介・モーション生成ツールの宣伝投稿（多数）、制作者募集、関係のない問い合わせ窓口告知
+
+## 2026-12-20 追加分（2026-12-19 09:00〜12-20 09:00 JST、X 約235件を確認）
+
+**AIっぽいデザインの見え方と直し方**
+- コードが通ることと画面が壊れていないことは別。AIに画面を作らせるときは、完了条件にスマホ幅・PC幅の実画面スクショ確認を入れる（[@my_ai_butler](https://x.com/my_ai_butler/status/2134428232112058678)）→ Step 5・Step 7（375px幅確認）の裏付け（スクショ確認を完了条件に含める点は1件目として記録）
+- AI生成物を1つずつ直しながら修正理由を言語化した記録：すでに強調されている文字に装飾を重ねない、意味のない装飾は削る、シャドウは目立たせるためではなく文字を読ませるため（[@hide_arugana](https://x.com/hide_arugana/status/2134428711428706781)）→ 背骨4・Step 5・Step 6の裏付け
+- 「かわいさ」をハート・星・水玉・蛍光ペン下線などの図形飾りで出すのはAIっぽさ。写真・余白・色・書体・動きで出す（[@ai_jitsumulabo](https://x.com/ai_jitsumulabo/status/2134416123651084442)）→ Step 4・Step 6の裏付け
+- 「おしゃれにして」と頼むほどAIの画面は量産型になる。ページをパーツに分け、パーツごとに見本を1枚渡す（[@kawara46](https://x.com/kawara46/status/2134311391045488939)）→ Step 5（見本を見せる）の裏付け
+- AIっぽさとして見抜かれる表現の多くは数年前なら堅実なフロントエンドだったが、特定の型を使い回しすぎたことで均質に見えるようになった（[@ItsAdam_UK](https://x.com/ItsAdam_UK/status/2134429098076184937)）→ 冒頭の「新しいAIっぽさ」の裏付け
+
+**情報設計・ヒアリング・ペルソナ**
+- LPのペルソナを「30代男性」で止めず「進路に迷い将来が不安」まで深掘ると、コピーの優先順位と配置の根拠が定まる（[@kenta_design38](https://x.com/kenta_design38/status/2134305627249983807)）→ Step 2の裏付け
+- 会社を一文で言うときは「誰の・何を・どうする会社か」を素直に書く。きれいなコピーより、AIの引用にもそのまま使われる明確な一文が効く（[@t_mao_probel](https://x.com/t_mao_probel/status/2134089832469033242)）→ Step 1（ブリーフ）・Step 6（詩的キャッチを避ける）の裏付け
+
+**LP/CVR改善・EFO**
+- 広告バナーだけ派手な煽りにして誠実なLPへ着地させると温度差で即離脱する。色味・温度感・期待値をFVで揃え、CTA付近に送料や証拠を置く（[@kinryu_ec755](https://x.com/kinryu_ec755/status/2134253809828598145)、[@Pepfounders](https://x.com/Pepfounders/status/2134418200993345769)）→ Step 7（メッセージマッチ・CTA付近のマイクロコピー）の裏付け
+- 同一18日間でLPのPVはGoogle広告クリックの3.7〜4.2倍だったため、PVを分母にするとCVRが実態より小さく出る（[@ad_bartolomeo](https://x.com/ad_bartolomeo/status/2134166849864519919)、自己申告）→ Step 7（計測）の参考として1件記録のみ
+- スマホでLPを開くとフォームの半分が切れている例（[@bsraveryy](https://x.com/bsraveryy/status/2134409699051143281)）／忙しい読み手向けなのに12項目のフォームを強いる矛盾、まずは最小項目から始める（[@learnwithazhar](https://x.com/learnwithazhar/status/2134295190361739404)、[@actionist_real](https://x.com/actionist_real/status/2134400661660066117)・監査誘導あり割り引き）→ Step 7（375px幅・フォーム項目削減）の裏付け
+- ホームページの見出しは「ようこそ」「信頼の品質」などの抽象語を避け、業種・地域・選ぶ理由を入れる（[@nexiiom](https://x.com/nexiiom/status/2134423676057502075)、チェックリスト誘導あり割り引き）→ Step 7（具体的な見出し）の裏付け
+
+**BtoBのリード獲得**
+- B2Bサイト973社の調査引用（Quotient）：76%が「営業に相談」を主CTAにしているが、その場で日程調整できるのは5%のみ。53%は予約カレンダーもチャットもなく、37%は14日間返信が来なかった（[@louiejancevski](https://x.com/louiejancevski/status/2134318548474343863)）→ Step 3（手前の一歩）・Step 7（完了後の日程予約・返信テスト）の裏付け
+- サービス企業27社の監査報告（自己申告・自社サービス誘導あり割り引き）：13社が返信目安の記載なし、16社が営業時間外の導線なし（[@airasolutionshq](https://x.com/airasolutionshq/status/2134344945301610684)）→ Step 7（いつ誰から連絡が来るか明記）の裏付け
+- B2Bの買い手はゼロからではなくスプレッドシートや競合を使っており、乗り換えて「何の手間をやめられるか」を示さないと現状維持を選ぶ（[@appexfunnel](https://x.com/appexfunnel/status/2134400663052558554)、監査オファーあり割り引き）→ Step 3・Step 7（ベネフィット）の裏付け
+- 「B2B買い手の72%が価格掲載を期待（Gartner）」「価格非掲載で直帰率38%増（ChartMogul）」といった広く引用される数字は原典に当たらない（[@sinanisoglu](https://x.com/sinanisoglu/status/2134333409824473363)）→ 出典未確認・自己申告の数字を保証値として使わない方針の裏付け
+
+**アクセシビリティ**
+- AIは「見た目がすっきりするから」と `outline: none` でフォーカス枠を消しがち。消さずに `:focus-visible` で整える（[@TheDevWhoShips](https://x.com/TheDevWhoShips/status/2134172439043301721)）／AIコード監査で見るべき項目として、divボタン・aria-label・alt・見出し順に加え「フォーカスの枠を消していないか」が挙がる（[@yuu_a_prog](https://x.com/yuu_a_prog/status/2134260340829700244)）→ 既存記録（@Designesy：AI生成23件中12件が`:focus-visible`なし）と合わせ3件の根拠として **Step 6に追記**
+- 問い合わせフォームをマウスなしでTabキーだけで通せるか確認する。後付けのオーバーレイウィジェットは不要で、HTML/CSS（DOMとコントラスト）自体を直すほうが有効（[@egmermarketing](https://x.com/egmermarketing/status/2134187034637980150)、[@getaistackdeals](https://x.com/getaistackdeals/status/2134229624863576259)・ツール宣伝あり割り引き）→ 12-19の @enochan（1行ウィジェット後付けのリスク）と合わせ複数根拠として **Step 6に追記**
+- 固定ヘッダーでTabフォーカスが隠れる問題（WCAG 2.2 Focus Not Obscured）は `html` に `scroll-padding-top` を指定する（[@Mrzhanggggg](https://x.com/Mrzhanggggg/status/2134174553547161785)）→ Step 6（固定ヘッダーの下に隠れないか確認）の裏付け
+- トーストや絞り込み件数などフォーカスを奪わずに出る状態通知は `role="status"`（緊急エラーは `role="alert"`）を付ける（WCAG 4.1.3、[@rajnunna_a11y](https://x.com/rajnunna_a11y/status/2134278864901910762)）→ Step 6（状態の読み上げ）の裏付け
+- ライト・ダーク両モードでボタン文字のコントラストをWCAG 2.2 AAで検証（[@KDirnbauer](https://x.com/KDirnbauer/status/2134168751226704002)）→ Step 6（ダークモード両方で測る）の裏付け
+
+- 不採用：UIスキル・プロンプトまとめやカラーツール等の宣伝投稿（多数）、制作案件募集、AIイラスト・動画・ゲーム関連の話題
