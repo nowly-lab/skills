@@ -5,7 +5,7 @@ description: Tips for speak-mcp (packages/speak-mcp in nowly-lab/mcp), the local
 
 # speak-mcp tips
 
-> **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
+> This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp) (MIT): `npx -y -p github:nowly-lab/mcp ...` runs them straight from GitHub, with no login.
 
 This is a tips skill: structure, commands and constraints. Repository-wide rules (npx from GitHub, root dependency union, release = merge to main) are in `mcp-tips`. How a meeting uses it is in `meeting-hub` and `why-why-talk`. How to use its tools (through MCP, or from the CLI with `speak-mcp call <tool>` when MCP is not available or not allowed) is the `speak-mcp` usage skill in nowly-lab/mcp (`npx skills add nowly-lab/mcp -g -s speak-mcp -y`).
 

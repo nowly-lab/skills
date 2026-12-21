@@ -5,7 +5,7 @@ description: "Tips for why-why-talk (packages/why-why-talk in nowly-lab/mcp, for
 
 # why-why-talk tips
 
-> **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
+> This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp) (MIT): `npx -y -p github:nowly-lab/mcp ...` runs them straight from GitHub, with no login.
 
 This is a tips skill: project structure, commands and operational constraints. It does not define the work process. The procedure agents follow when they use the tool, through MCP or from the CLI (`why-why-talk call <tool>`), is the `why-why-talk` skill in nowly-lab/mcp (`npx skills add nowly-lab/mcp -g -s why-why-talk -y`).
 
