@@ -28,5 +28,6 @@ Order: 楽天ROOM, profile link, reel, story.
 - Text: `#PR` first, question, use and facts, the shop's product name, 「▶ 商品はプロフィールのリンク（楽天ROOM）から」, limits, a question for comments, about 5 tags.
 - Read the comments on posts about the same product: the doubts there will come here too. Answer them with facts in the text.
 - **AI label:** Instagram requires its AI label on realistic AI video. Without it the reel can drop out of recommendations, and repeats can affect the whole account. Tell the user this before each post and recommend turning it on.
-- With music from the app, the user posts from the phone: put the video and the text as `.txt` in one folder and send it (on a Mac, `open "nwnode://domain-AirDrop"`). Remind them to check which account is active.
+- With music from the app, the user posts from the phone: put the video, the cover and the text as `.txt` in one folder and send it (on a Mac, `open "nwnode://domain-AirDrop"`). Remind them to check which account is active.
+- Set the cover while posting (カバー → カメラロールから追加). On a reel already posted: open it, 「…」 → 編集 → カバーを編集. Button names change between app versions. Then look at the profile grid.
 - From the browser, press シェア only after a yes to this video and this text. Wait for the upload to finish before leaving, then reload and check.
