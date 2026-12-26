@@ -20,8 +20,9 @@ Speak to the user in plain words in their language. Show pictures and videos (op
 5. **Compare with the reference** side by side, scene by scene: product shape, extra objects, number of people, framing, sleeves. Remake only the scenes that differ.
 6. **Join the parts** at the original scene lengths into one caption-free MP4 (`footage.py join`; 30 fps, 720x1280).
 7. **Script, voice, captions, end card, music.** Start here when the footage is already finished. Show the script first, then the voice. See [script and voice](references/voice-captions.md).
-8. **Check and show.** Read a contact sheet of the finished file, then open the video. You cannot hear it: say so and ask the user to listen for tone and misreadings.
-9. **Post** only after the user has seen the video and the exact text. See [posting](references/posting.md).
+8. **Cover.** Always make one, before posting: without it the profile grid shows a random frame and nobody can tell what the product is. See [cover](references/cover.md).
+9. **Check and show.** Read a contact sheet of the finished file, then open the video and the cover. You cannot hear it: say so and ask the user to listen for tone and misreadings.
+10. **Post** only after the user has seen the video, the cover and the exact text. See [posting](references/posting.md).
 
 ## What looks fake or cheap
 
@@ -44,6 +45,7 @@ python3 $S/scripts/kling_edit.py jobs.json --cap 7 --run      # pays; ledger.jso
 cp -R $S/assets/remotion my-reel && cd my-reel && mkdir public && npm install --ignore-scripts   # reel.json goes here
 python3 $S/scripts/eleven.py --help                           # voice takes, pick; clone, music, mix
 python3 $S/scripts/voice.py reel.json --voice MyVoice         # places the picked takes, writes src/data.json
+python3 $S/scripts/cover.py public/footage.mp4 13.3 cover-1.jpg --small "工具なしで組み立て" --big 'シンク下の\n伸縮ラック'   # also writes cover-1-grid.jpg
 REMOTION_DISABLE_TELEMETRY=1 npx remotion render src/index.ts Reel out-1.mp4 --crf=17   # a new name each time: it overwrites
 ffmpeg -v error -i out-1.mp4 -vf "fps=1,scale=180:-1,tile=6x6" -frames:v 1 sheet-1.png   # contact sheet, one picture per second
 ```
