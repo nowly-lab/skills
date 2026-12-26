@@ -23,7 +23,7 @@ Product-specific knowledge (repository structure, release targets, secrets) does
 | Development flow | `planning-nowly` → `implementation-nowly` → `review-nowly` → PR → `demo-nowly` |
 | Domain modeling | `scrum-domain-modeling`, `dmmf-implementation` |
 | UI and design | `client-ui-design`, `ux-review`, `design-diff`, `react-component-quality`, `appstore-screenshot-marketing` |
-| SNS・アフィリエイト | `rakuten-insta-affiliate` |
+| SNS・アフィリエイト | `rakuten-insta-affiliate`, `ai-influencer-reel` |
 | Demo videos | `openscreen-demo`, `demo-nowly`, `hyperframes-demo` (edits a take without an MCP) |
 | Meetings and thinking | `meeting-hub`, `voice-router` (`why-why-talk` moved to nowly-lab/mcp, below) |
 | MCP tools ([nowly-lab/mcp](https://github.com/nowly-lab/mcp), for nowly-lab members): developing them | `mcp-tips`, `event-storming-mcp-tips`, `knowledge-mcp-tips`, `marketing-mcp-tips`, `meeting-voice-mcp-tips`, `speak-mcp-tips`, `why-why-talk-tips` |
