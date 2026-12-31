@@ -5,7 +5,7 @@ description: Maintain each product's domain model, the single source of truth fo
 
 # Domain Modeling
 
-> **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
+> This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp) (MIT): `npx -y -p github:nowly-lab/mcp ...` runs them straight from GitHub, with no login.
 
 The domain model is the product's **single source of truth for the overall picture**. `planning-nowly` reads it before planning and updates it to the planned shape during planning; the model is shown with the plan in Plannotator. `implementation-nowly` keeps it true when the implementation drifts. There is no separate documentation step after review.
 

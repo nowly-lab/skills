@@ -5,7 +5,7 @@ description: "Use when the person gives spoken instructions for work in several 
 
 # Voice router
 
-> **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
+> This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp) (MIT): `npx -y -p github:nowly-lab/mcp ...` runs them straight from GitHub, with no login.
 
 Voice can only come in here: the meeting-voice-mcp recording delivers each transcript segment to this session. The work belongs to many repositories registered in Orca. This session is the coordinator between them: it sends each spoken request to a worker in the right repository and keeps the conversation with every worker going, by voice.
 

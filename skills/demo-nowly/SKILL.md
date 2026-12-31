@@ -5,7 +5,7 @@ description: Use when a product's pull request is open after implementation-nowl
 
 # Demo videos for pull requests
 
-> **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
+> This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp) (MIT): `npx -y -p github:nowly-lab/mcp ...` runs them straight from GitHub, with no login.
 
 A demo video here is a take driven by a Maestro flow, recorded on this Mac, edited in OpenScreen and attached to the pull request as a comment. The pull request is where the video is kept. App Review notes and sprint reviews reuse those videos and don't record them again.
 

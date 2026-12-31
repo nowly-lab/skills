@@ -5,7 +5,7 @@ description: Use when the person wants to run a meeting with Claude listening â€
 
 # Meeting hub
 
-> **For nowly-lab members.** This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp), a private repository: `npx -y -p github:nowly-lab/mcp ...` works only for a GitHub account with access to it.
+> This skill uses the MCP servers in [nowly-lab/mcp](https://github.com/nowly-lab/mcp) (MIT): `npx -y -p github:nowly-lab/mcp ...` runs them straight from GitHub, with no login.
 
 This session is the meeting's hub. The meeting-voice-mcp recording is the starting point: each transcript segment arrives in this chat, and the hub sorts it to a tool. Every tool runs as a page in Google Chrome (the person's own browser, not Orca's built-in one); the person's feedback comes back through the tools' history, the recording and the Inbox thread. While the meeting runs, the hub only sorts and records, so a segment is handled in seconds and the next one is never blocked. A change request is recorded, not handed to anyone: this session, which has the chain's skills (`planning-nowly`, `implementation-nowly`, `review-nowly`) installed, plans and implements it itself (see Change requests), as `planning-nowly` expects (the owner who plans also implements). There is no separate fix worker.
 
