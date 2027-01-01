@@ -1703,3 +1703,43 @@ X 約190件を確認（日本語・英語、10クエリ）。ルールの変更�
 - 会員登録フォームをキーボードだけで最後まで通す（[@controlloops](https://x.com/controlloops/status/2137945755554058543)、制作会社の宣伝つき）→ 既存ルールの裏付け
 
 - 不採用：AIデザインスキル・GitHubリポジトリ集の紹介（多数）、LP制作・Web集客の営業、ゲーム「ペルソナ」など対象外の話題、感想だけの投稿
+
+
+## 2027-01-01 追加（定期見直し。2026-12-30 09:00〜2027-01-01 09:00 JSTの投稿、X 約250件を確認し23件を記録）
+
+**AIっぽいデザインの見え方と直し方**
+- 色・文字・余白の決まりを DESIGN.md に書いてAIに毎回読ませる方が、プロンプトの工夫より実用的（[@michielinksee](https://x.com/michielinksee/status/2138659377469157499)、リンク集の紹介）→ Step 5 の裏付け
+- 直す前に「誰が撮ったか・何を失敗させるか・どこを空けるか」を決める。「AIっぽくしないで」と頼むだけでは直らない（[@tenohirame](https://x.com/tenohirame/status/2138440210203725824)、自分の記事の紹介）→ Step 5 の裏付け
+- 「かわいさ」をハート・星・水玉・蛍光ペン下線などの図形の飾りで出すとAIっぽい。写真・余白・淡い色・書体・動きで出す（[@ai_jitsumulabo](https://x.com/ai_jitsumulabo/status/2138477993433428163)）→ 1件、記録のみ
+- 意図をべらべら説明している画面ほどAIっぽい。「意図があればデザイン」ではない（[@imo_dekai](https://x.com/imo_dekai/status/2138434527173468668)）→ Step 6 の「行動に不要な説明文」の裏付け
+- 嫌なのはAIっぽさではなく使いにくさ。操作ボタンはまとめ、パネルに情報を散らかさない（[@nemhiyo](https://x.com/nemhiyo/status/2138423802258464905)）→ Step 6 注意書き（基準は読みやすさとCV）の裏付け
+- 書体がAIっぽさのいちばん早い見分け方。全部同じ書体・同じ太さ（[@shashankUX](https://x.com/shashankUX/status/2138720819480231988)）→ 既存ルールの裏付け
+
+**LP/CVR改善・情報設計**
+- 5秒だけ見せて閉じ、何をしていて誰向けかを言い返せなければ見出しの問題（[@daniyallranaa](https://x.com/daniyallranaa/status/2138657436060004482)）→ Step 7 の5〜7秒テストの裏付け
+- 見出しは製品ではなく使う人の「月曜日」を書く（「AIによる業務自動化」→「毎週月曜の同じレポートのコピペをやめる」）（[@DistroDigitalAi](https://x.com/DistroDigitalAi/status/2138645264097489297)）→ Step 6・7 の裏付け
+- 広告で特定のペルソナの痛みを突いたのに、全員向けの汎用ページに着地させている（[@aaramokhtaryy](https://x.com/aaramokhtaryy/status/2138666527901556852)）→ メッセージマッチの裏付け
+- 顧客の言葉と比べて、見出しが顧客の言う問題を名指ししているか、いちばんの反論に答えているかを書き直す前に確かめる（[@DM5upermarket](https://x.com/DM5upermarket/status/2138657052323098924)）→ Step 1・7 の裏付け
+- 着地後にまず国を選ばせていた商品ページを、頼みごと1つ（定期購入）に絞り、見出しの直下にオファー、ボタン周りに送料・保証・推薦ロゴを置いた（[@alex_momeni](https://x.com/alex_momeni/status/2138658950551843125)、CRO支援の宣伝つき。数値は自己申告）→ 既存ルールの裏付け
+- 見出しより先に画像に反応される。汎用のストック写真は考えていない印象を与える（[@thedayclerk](https://x.com/thedayclerk/status/2138725303220683137)）→ 既存ルールの裏付け
+- AIに「LPをレビューして」と頼むと「お客様の声を足して」が返るだけ。流入元・訪問者・望む行動1つを先に渡し、見出しを引用させてクリック元と照合させる（[@modelduels](https://x.com/modelduels/status/2138660513823572308)）→ Step 8 のAI監査の扱いに近い。1件、記録のみ
+- 過度な期限・割引でCVRを上げると解約が増える。試しやすいオファーと価値の説明に（[@daisuke_hiraoka](https://x.com/daisuke_hiraoka/status/2138243773624934605)）→ 1件、記録のみ
+
+**フォーム・EFO**
+- 問い合わせフォームの必須は名前・連絡先・相談内容の3つで十分。ふりがなは後から聞ける、電話番号は任意に、ボタンは「送信」より「相談してみる」（[@haniwa_ai89](https://x.com/haniwa_ai89/status/2138470203029643387)、[@winter_inc_jp](https://x.com/winter_inc_jp/status/2138483047888740399)、[@kurakurata0112](https://x.com/kurakurata0112/status/2138655432378118633)、いずれも制作の宣伝つき）→ Step 7 の裏付け
+- 試す前に9項目（会社規模・役職・予算・時期…）を聞かれると、買い手は尋問されていると感じて帰る（[@slaymargins](https://x.com/slaymargins/status/2138456073736433847)）→ Step 7 の裏付け
+- autofill を使ったゲスト購入は転換が高い。欄の用途はブラウザに推測させず autocomplete で伝える（[@_junaidkhalid1](https://x.com/_junaidkhalid1/status/2138252826883051988)、数値は自己申告）→ Step 7 の裏付け
+- :user-invalid / :user-valid で、触った後の欄だけに検証の見た目を出す（[@jh3yy](https://x.com/jh3yy/status/2138758752061042750)）→ 1件、記録のみ
+
+**BtoBのリード獲得**
+- 企業サイトに足りない情報の1位は料金の目安、2位は自社に合わない会社の条件（[@AI_BtoB_marke](https://x.com/AI_BtoB_marke/status/2138160087130902538)、調査の紹介）→ Step 3 の料金・Step 7 の「おすすめしない人」の裏付け
+- 比較するのがAIになると、料金ページ・条件・導入手順が機械でも読み取れるほど明確でないと失注する（[@abhishek_abby](https://x.com/abhishek_abby/status/2138509757665161286)）、返金・解約条件つきの公開料金ページは決済審査でも見られる（[@DamonPooleHQ](https://x.com/DamonPooleHQ/status/2138593776864055552)）→ Step 3 の「条件は価格の隣に」の裏付け
+
+**アクセシビリティ**
+- 自動アクセシビリティ監査が緑でも、デザインシステムを出す前にキーボードのフォーカス順を手で1回通す（[@JassimAlYal2pu](https://x.com/JassimAlYal2pu/status/2138702201463750709)）、上書きウィジェットは欠けたalt・ラベルのない欄・キーボードの罠を直さない（[@sitecheckscore](https://x.com/sitecheckscore/status/2138297214707392532)）、AIで作ったページをTab/Shift+Tabだけで通す（[@liveagoodlif](https://x.com/liveagoodlif/status/2138283995284529594)）→ Step 6 の裏付け
+- AIが作るフォーム部品のベンチマーク（PACE）で、プロンプトのアクセシビリティ指示を変えても結果は一貫して良くならなかった（[@enochan](https://x.com/enochan/status/2138205958254043501)）→ Step 5 の「生成後の監査を別工程で」の裏付け
+- 公開前は実機で：文字16px以上、横スクロールなし、タップ領域とその間隔、欄に合うキーボード（[@SignalReadyDev](https://x.com/SignalReadyDev/status/2138366751825862999)）→ Step 7 の裏付け
+- 検出されるホームページの不具合の大半は、低コントラスト・alt なし・ラベルのない欄・空のリンク・空のボタン・ページ言語の指定なし（[@auditaccess](https://x.com/auditaccess/status/2138569126805168607)、WebAIM Million の紹介）→ ページ言語の指定だけ未収録。1件、記録のみ
+- 同じ16進の色だからとトークンを統合すると、リンクとフォーカスリングのように役割の違う色が一緒に動いてしまう（[@akhilllkrishnan](https://x.com/akhilllkrishnan/status/2138583923470823638)）→ Step 4 の「色に役割」の裏付け
+
+- 不採用：AIデザインスキル・リンク集の紹介（多数）、ゲームのUIの感想、広告運用・営業代行の宣伝、年末の振り返り、対象外の話題
